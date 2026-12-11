@@ -1,6 +1,6 @@
 # LLM Benchmark Lab
 
-Find the highest sustainable concurrency for a streaming vLLM deployment under explicit latency objectives. The default pilot uses one RTX PRO 6000 Blackwell Server Edition in us-east-1, Qwen4-35B-A3B-FP8, and a dedicated CPU load generator. All performance claims require a measured run.
+Find the highest tested concurrency that meets your latency targets. The default pilot uses one RTX PRO 6000 Blackwell Server Edition in us-east-1, Qwen4-35B-A3B-FP8, and a dedicated CPU load generator. All performance claims require a measured run.
 
 For Qwen4 chat with 1,024 input and 256 output tokens, **16 concurrent requests** was the highest repeated load where at least 95% met both latency targets on one RTX PRO 6000. Use the report to set an initial admission limit, diagnose first-token delays, and compare per-user decode speed with the vLLM team's B300 deployment. [Measured capacity report](publication/qwen4-rtx6000/capacity.md) · [RTX operating guidance](publication/qwen4-rtx6000/capacity.md#operating-the-rtx-deployment) · [B300 comparison](publication/qwen4-rtx6000/capacity.md#what-the-published-b300-deployment-tells-an-operator)
 
