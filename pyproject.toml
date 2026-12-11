@@ -1,0 +1,34 @@
+[project]
+name = "llm-benchmark-lab"
+version = "0.1.0"
+description = "Budget-aware vLLM deployment benchmarking on AWS"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "prometheus-client>=0.23,<1", "boto3>=1.40,<2", "aws-cdk-lib>=2.210,<3", "constructs>=10,<11",
+  "matplotlib>=3.9,<4", "numpy>=2,<3", "plotly>=6,<7", "pyarrow>=20,<26",
+]
+
+[project.scripts]
+bench = "benchlab.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["benchlab"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"configs" = "benchlab/configs"
+
+[dependency-groups]
+dev = ["pytest>=8,<10","ruff>=0.11"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+cache-dir = ".uv-cache"

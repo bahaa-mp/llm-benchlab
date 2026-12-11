@@ -1,0 +1,1 @@
+{"primary":[[1024,256],[8192,256],[32768,256]],"secondary":[[128,128],[1024,1024]],"probe":[131072,256],"real":["coding","dialogue","summarization"],"real_concurrency":[1,4,16],"real_count":32,"real_cap":256}

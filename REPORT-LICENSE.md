@@ -1,0 +1,7 @@
+# Benchlab report and measurement license
+
+Copyright © 2026 Benchlab contributors. The original Benchlab report text, figures, and measurement tables for Qwen4 on the RTX PRO 6000 are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). This covers the original material in the two reports, the engineering findings, and the associated measurement snapshot to the extent that rights apply. You may share and adapt this material, including commercially. Credit the author named on the report or Benchlab contributors, link to the report and the license, and indicate any changes. [Full license terms](https://creativecommons.org/licenses/by/4.0/legalcode)
+
+For example, a figure credit could read “Source: Benchlab contributors, *How many concurrent requests can one RTX PRO 6000 serve?*, December 2026, CC BY 4.0.” When sharing an adapted figure, identify the adaptation and include the source and license links.
+
+The source code and experiment presets use the [repository software license](LICENSE). Benchlab’s original smoke-test prompts carry the [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). External datasets, model weights, third-party reference material, and bundled libraries retain their upstream terms. The downloadable interactive report includes the Plotly.js license and its bundled notices.

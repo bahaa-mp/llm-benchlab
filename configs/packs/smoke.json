@@ -1,0 +1,1 @@
+{"workloads":{"primary":[[128,128]],"secondary":[]},"concurrency":[1,4],"mtp":false,"placement_test":false,"long_probe":false,"timing":{"screen":8,"validate":10,"restart":240,"overhead":12},"limits":{"target_minutes":35,"watchdog_minutes":40,"budget":4.5,"reserve":1.25,"cleanup_minutes":3,"client_cpu_pct":85},"smoke":true}

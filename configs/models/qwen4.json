@@ -1,0 +1,10 @@
+{
+ "id":"Qwen/Qwen4-35B-A3B-FP8",
+ "revision":"96ea0a8503cae69ab63ba4710bce595e50d2998e",
+ "image":"vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+ "precision":"FP8", "kv":"nvfp4", "context":1048576,
+ "env":{"VLLM_USE_RUST_FRONTEND":"1","VLLM_ENGINE_READY_TIMEOUT_S":"1200"},
+ "args":["--trust-remote-code","--language-model-only","--disable-flashinfer-autotune","--attention-config.indexer_kv_dtype","fp8","--reasoning-parser","qwen4"],
+ "sampling":{"chat_template_kwargs":{"enable_thinking":false},"temperature":0.7,"top_p":0.8,"top_k":20,"presence_penalty":1.5,"min_p":0.0,"repetition_penalty":1.0},
+ "speculative":{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "estimated_ec2_usd": 8.011630666666665,
+  "method": "On-Demand hourly rate times the observed launch-to-termination-initiation interval, with a 60-second minimum. Excludes storage, IP addresses, network, requests and taxes. This is not an AWS invoice.",
+  "attempts": [
+    {
+      "role": "Client",
+      "source": "EC2 launch to termination initiation",
+      "rate": 0.357,
+      "estimated_compute_usd": 0.0059499999999999996,
+      "duration_seconds": 6.0,
+      "attempt": 1
+    },
+    {
+      "role": "Client",
+      "source": "EC2 launch to termination initiation",
+      "rate": 0.357,
+      "estimated_compute_usd": 0.0059499999999999996,
+      "duration_seconds": 6.0,
+      "attempt": 2
+    },
+    {
+      "role": "Server",
+      "source": "EC2 launch to termination initiation",
+      "rate": 3.99816,
+      "estimated_compute_usd": 0.1588158,
+      "duration_seconds": 143.0,
+      "attempt": 3
+    },
+    {
+      "role": "Client",
+      "source": "EC2 launch to termination initiation",
+      "rate": 0.357,
+      "estimated_compute_usd": 0.012693333333333333,
+      "duration_seconds": 128.0,
+      "attempt": 3
+    },
+    {
+      "role": "Server",
+      "source": "EC2 launch to termination initiation",
+      "rate": 3.99816,
+      "estimated_compute_usd": 7.187803199999999,
+      "duration_seconds": 6472.0,
+      "attempt": 4
+    },
+    {
+      "role": "Client",
+      "source": "EC2 launch to termination initiation",
+      "rate": 0.357,
+      "estimated_compute_usd": 0.6404183333333333,
+      "duration_seconds": 6458.0,
+      "attempt": 4
+    }
+  ],
+  "all_four_stacks_deleted": true,
+  "verified_no_active_tagged_instances": true
+}

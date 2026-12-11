@@ -1,0 +1,11 @@
+{
+  "hardware":"g7e", "model":"qwen4", "workloads":"capacity",
+  "engine":"aiperf", "seed":42, "slo":{"ttft_ms":500,"tpot_ms":30},
+  "limits":{"budget":10.0,"reserve":1.25,"target_minutes":105,"watchdog_minutes":120,"cleanup_minutes":5,"client_cpu_pct":85},
+  "timing":{"screen":20,"validate":50,"restart":300,"overhead":15},
+  "concurrency":[1,4,16,32,64,128,256],
+  "long_concurrency":[1,2,4,8,16,32,64],
+  "batches":{"A":4096,"B":16384},
+  "max_seqs":256, "max_model_len":40960, "gpu_memory_utilization":0.90,
+  "prefix_cache":false, "mtp":true, "placement_test":true, "long_probe":true
+}

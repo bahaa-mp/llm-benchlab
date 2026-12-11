@@ -1,0 +1,1 @@
+{"region":"us-east-1","server":"g7e.4xlarge","client":"c7i.2xlarge","gpu":"RTX PRO 6000 Blackwell Server Edition","gpu_count":1,"memory_gb":96,"placement_group":false,"prices":{"server":3.9982,"client":0.357},"retention_days":14}

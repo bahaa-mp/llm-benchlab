@@ -1,0 +1,144 @@
+{
+  "rid": "qwen4-rtx6000",
+  "hardware": {
+    "server": "g7e.4xlarge",
+    "client": "c7i.2xlarge",
+    "gpu": "RTX PRO 6000 Blackwell Server Edition",
+    "gpu_count": 1,
+    "memory_gb": 96,
+    "placement_group": false,
+    "prices": {
+      "server": 3.99816,
+      "client": 0.357
+    }
+  },
+  "model": {
+    "id": "Qwen/Qwen4-35B-A3B-FP8",
+    "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+    "image": "vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+    "precision": "FP8",
+    "kv": "nvfp4",
+    "context": 1048576,
+    "env": {
+      "VLLM_USE_RUST_FRONTEND": "1",
+      "VLLM_ENGINE_READY_TIMEOUT_S": "1200"
+    },
+    "args": [
+      "--trust-remote-code",
+      "--language-model-only",
+      "--disable-flashinfer-autotune",
+      "--attention-config.indexer_kv_dtype",
+      "fp8",
+      "--reasoning-parser",
+      "qwen4"
+    ],
+    "sampling": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "presence_penalty": 1.5,
+      "min_p": 0.0,
+      "repetition_penalty": 1.0
+    },
+    "speculative": {
+      "method": "mtp",
+      "num_speculative_tokens": 3,
+      "index_share_for_mtp_iteration": true
+    }
+  },
+  "workloads": {
+    "primary": [
+      [
+        1024,
+        256
+      ],
+      [
+        8192,
+        256
+      ],
+      [
+        32768,
+        256
+      ]
+    ],
+    "secondary": [
+      [
+        128,
+        128
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "probe": [
+      131072,
+      256
+    ],
+    "real": [
+      "coding",
+      "dialogue",
+      "summarization"
+    ],
+    "real_concurrency": [
+      1,
+      4,
+      16
+    ],
+    "real_count": 32,
+    "real_cap": 256
+  },
+  "engine": "aiperf",
+  "engine_version": "0.14.0",
+  "slo": {
+    "ttft_ms": 500,
+    "tpot_ms": 30
+  },
+  "timing": {
+    "screen": 20,
+    "validate": 50,
+    "restart": 300,
+    "overhead": 15
+  },
+  "batches": {
+    "A": 4096,
+    "B": 16384
+  },
+  "dataset": {
+    "source": "SPEED-Bench qualitative, first user turn",
+    "sha256": "abf190d48c82d7ea446f394a94555d8c0e802511feceff8260d43743e61689f7"
+  },
+  "max_model_len": 40960,
+  "max_seqs": 256,
+  "gpu_memory_utilization": 0.9,
+  "prefix_cache": false,
+  "concurrency": [
+    1,
+    4,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "seed": 42,
+  "version": "0.1.dev26393+gf247de72b",
+  "source_sha256": "fae74d5d42a212ebef137adfa9ddaa661b6dad930fa9ab64d6d7042a9e16b153",
+  "limits": {
+    "budget": 15,
+    "reserve": 1.25,
+    "target_minutes": 170,
+    "watchdog_minutes": 180,
+    "cleanup_minutes": 10,
+    "client_cpu_pct": 85
+  },
+  "mtp_control": "A",
+  "windows": 128,
+  "complete_valid_windows": 123,
+  "same_hosts_for_followup": true,
+  "validation_seconds": 50,
+  "seconds_to_work_deadline": 9600.0
+}

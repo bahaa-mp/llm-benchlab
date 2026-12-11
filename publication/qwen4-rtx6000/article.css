@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --ink: #152e35;
+  --accent: #006861;
+  --muted: #455e64;
+  --line: #ccd8d6;
+  --reading-font: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.66 var(--reading-font); }
+a { color: var(--accent); text-underline-offset: .17em; text-decoration-thickness: 1px; }
+a:hover, a:focus-visible { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #177e8a; outline-offset: 4px; }
+.skip { position: absolute; left: .5em; top: -7em; z-index: 2; padding: .6em 1em; background: white; }
+.skip:focus { top: .5em; }
+.mast { border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); }
+.mast-inner, .layout { max-width: 1210px; margin: auto; padding-inline: clamp(20px,4.8vw,72px); }
+.mast-inner { display: flex; justify-content: space-between; align-items: center; min-height: 58px; gap: 1em; }
+.mast nav { display: flex; gap: clamp(12px,3vw,26px); font-size: .83rem; }
+.brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+.layout { display: grid; grid-template-columns: minmax(0,830px) minmax(125px,1fr); column-gap: clamp(30px,4vw,68px); padding-bottom: 4rem; }
+.title-block { grid-column: 1 / -1; margin-top: clamp(40px,5.5vw,75px); }
+h1, h2 { font-family: "Instrument Sans", var(--reading-font); font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(2.35rem,4.9vw,4.15rem); line-height: 1.04; letter-spacing: -.043em; margin: 0; max-width: 24ch; }
+.byline { font-size: .95rem; color: var(--muted); margin: 1.3rem 0 1.4rem; }
+article { grid-column: 1; grid-row: 2; min-width: 0; overflow-wrap: break-word; }
+article > p { max-width: 77ch; margin: 1rem 0; }
+article > .lead { max-width: 64ch; font-size: clamp(1.16rem,1.8vw,1.38rem); line-height: 1.5; margin: 0 0 1.7rem; }
+h2 { font-size: clamp(1.55rem,2.2vw,2.05rem); line-height: 1.16; letter-spacing: -.031em; margin: 3rem 0 1rem; scroll-margin-top: 1rem; }
+aside { grid-column: 2; grid-row: 2; align-self: start; position: sticky; top: 1.5rem; color: var(--muted); }
+aside nav { padding: 0 0 0 1.2em; border-left: 2px solid var(--line); font-size: .82rem; line-height: 1.45; }
+aside p { margin: 0 0 .7em; font-weight: 700; color: var(--ink); }
+aside a { display: block; margin: .56em 0; color: var(--muted); text-decoration: none; }
+aside a:hover, aside a:focus-visible { text-decoration: underline; color: var(--accent); }
+figure { margin: 1.8rem 0 2.4rem; }
+.chart { display: block; border: 1px solid var(--line); background: white; }
+picture, img { display: block; width: 100%; height: auto; }
+figcaption { color: var(--muted); margin: .65rem .05rem 0; font-size: .9rem; line-height: 1.56; }
+figcaption strong { color: var(--ink); }
+.table-scroll { width: 100%; overflow-x: auto; margin: 1.3rem 0; border-block: 1px solid var(--line); }
+table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: .91rem; line-height: 1.48; font-variant-numeric: tabular-nums; }
+th, td { padding: .76rem .66rem; vertical-align: bottom; }
+th { background: #eaf3f1; color: #183f40; font-weight: 650; font-size: .83rem; }
+tr + tr td { border-top: 1px solid #e0e7e5; }
+td { vertical-align: top; }
+code { font: .87em/1.35 "IBM Plex Mono", ui-monospace, Menlo, monospace; background: #edf3f2; padding: .13em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+@media(max-width:850px) {
+  .layout { display: block; max-width: 800px; }
+  aside { display: none; }
+}
+@media(max-width:500px) {
+  body { font-size: 16px; }
+  .mast nav { font-size: .79rem; }
+  h2 { margin-top: 2.35rem; }
+  .table-scroll { box-shadow: inset -5px 0 5px -5px var(--line); }
+}
+@media print {
+  .mast, aside, .skip { display: none; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .title-block { margin: 0; }
+  body { font-size: 10pt; }
+  h1 { font-size: 29pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  figure, table { break-inside: avoid; }
+  .table-scroll { overflow: visible; }
+  table { min-width: auto; }
+}
